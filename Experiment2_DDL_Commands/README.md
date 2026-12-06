@@ -105,123 +105,211 @@ CREATE TABLE Table_Name (
 
 **Question 1**
 --
--- Paste Question 1 here
+Create a new table named contacts with the following specifications:
+contact_id as INTEGER and primary key.
+first_name as TEXT and not NULL.
+last_name as TEXT and not NULL.
+email as TEXT.
+phone as TEXT and not NULL with a check constraint to ensure the length of phone is at least 10 characters.
 
 ```sql
--- Paste your SQL code below for Question 1
+CREATE TABLE contacts (
+contact_id INTEGER PRIMARY KEY,
+first_name  TEXT NOT NULL,
+last_name TEXT NOT NULL,
+email TEXT,
+phone TEXT NOT NULL CHECK (LENGTH(phone) >= 10)
+);
+
 ```
 
 **Output:**
+<img width="1829" height="264" alt="AdobeExpressPhotos_a5fc9ec3a1b84340bbd91a84feb40172_CopyEdited" src="https://github.com/user-attachments/assets/9ea14386-878c-4a8b-a703-d764241bdecc" />
 
-![Output1](output.png)
 
 **Question 2**
 ---
--- Paste Question 2 here
+Write an SQL query to add two new columns, department_id and manager_id, to the table employee with datatype of INTEGER. The manager_id column should have a default value of NULL.
 
 ```sql
--- Paste your SQL code below for Question 2
+ALTER TABLE employee
+ADD COLUMN department_id INTEGER;
+ALTER TABLE employee
+ADD COLUMN manager_id INTEGER DEFAULT NULL;
+
 ```
 
 **Output:**
+<img width="1857" height="412" alt="AdobeExpressPhotos_c2cf6a60d18a464aa5bfae412957404c_CopyEdited" src="https://github.com/user-attachments/assets/e9df42ca-d7fa-479a-b8a3-d64dd8cbaab3" />
 
-![Output2](output.png)
 
 **Question 3**
 ---
--- Paste Question 3 here
+Create a table named Customers with the following columns:
+
+CustomerID as INTEGER
+Name as TEXT
+Email as TEXT
+JoinDate as DATETIME
+
+
 
 ```sql
--- Paste your SQL code below for Question 3
+CREATE TABLE Customers(
+CustomerID INTEGER,
+Name TEXT,
+Email TEXT,
+JoinDate DATETIME);
+
 ```
 
 **Output:**
+<img width="1887" height="410" alt="AdobeExpressPhotos_4fa994e6161e461ea825ac4bbe7ac6f5_CopyEdited" src="https://github.com/user-attachments/assets/8bcd73cb-c300-4942-8548-0b5141fb8922" />
 
-![Output3](output.png)
 
 **Question 4**
 ---
--- Paste Question 4 here
+Create a new table named item with the following specifications and constraints:
+item_id as TEXT and as primary key.
+item_desc as TEXT.
+rate as INTEGER.
+icom_id as TEXT with a length of 4.
+icom_id is a foreign key referencing com_id in the company table.
+The foreign key should set NULL on updates and deletes.
+item_desc and rate should not accept NULL.
 
 ```sql
--- Paste your SQL code below for Question 4
+CREATE TABLE item(
+item_id TEXT PRIMARY KEY,
+item_desc TEXT NOT NULL,
+rate INTEGER NOT NULL,
+icom_id TEXT CHECK(LENGTH(icom_id)=4),
+FOREIGN KEY (icom_id) REFERENCES company(com_id)
+ON UPDATE SET NULL
+ON DELETE SET NULL
+);
+
 ```
 
 **Output:**
+<img width="1781" height="448" alt="AdobeExpressPhotos_ea281f1389184f4a81fd405f372d3eee_CopyEdited" src="https://github.com/user-attachments/assets/41013cc3-b4d2-4862-ab67-3605b95d4a02" />
 
-![Output4](output.png)
 
 **Question 5**
 ---
--- Paste Question 5 here
+Write a SQL query to Rename the "city" column to "location" in the "customer" table.
 
+Sample table: customer
+
+ customer_id |   cust_name    |    city    | grade | salesman_id 
+-------------+----------------+------------+-------+-------------
+        3002 | Nick Rimando   | New York   |   100 |        5001
+        3007 | Brad Davis     | New York   |   200 |        5001
+        3005 | Graham Zusi    | California |   200 |        5002
 ```sql
--- Paste your SQL code below for Question 5
+ALTER TABLE customer
+RENAME COLUMN city TO location;
 ```
 
 **Output:**
+<img width="1893" height="359" alt="AdobeExpressPhotos_3f5e6702ea65413ca39617f9d9ae802f_CopyEdited" src="https://github.com/user-attachments/assets/3ed7adc1-281c-4acc-b733-9737e90d7122" />
 
-![Output5](output.png)
 
 **Question 6**
 ---
--- Paste Question 6 here
+Create a table named Products with the following constraints:
+
+ProductID should be the primary key.
+ProductName should be NOT NULL.
+Price is of real datatype and should be greater than 0.
+Stock is of integer datatype and should be greater than or equal to 0.
 
 ```sql
--- Paste your SQL code below for Question 6
+CREATE TABLE Products(
+ProductID PRIMARY KEY,
+ProductName NOT NULL,
+Price REAL CHECK(Price > 0),
+Stock INTEGER CHECK(Stock >= 0)
+);
 ```
 
 **Output:**
+<img width="1407" height="291" alt="AdobeExpressPhotos_05b711b819e8482787c6afb07062b1be_CopyEdited" src="https://github.com/user-attachments/assets/49cb629a-b389-4807-b09a-e22dcfa8efeb" />
 
-![Output6](output.png)
 
 **Question 7**
 ---
--- Paste Question 7 here
+Insert all books from Out_of_print_books into Books
+
+Table attributes are ISBN, Title, Author, Publisher, YearPublished
 
 ```sql
--- Paste your SQL code below for Question 7
+INSERT INTO Books (ISBN, Title, Author, Publisher, YearPublished)
+SELECT ISBN, Title, Author, Publisher, YearPublished 
+FROM Out_of_print_books;
+
 ```
 
 **Output:**
+<img width="1793" height="314" alt="AdobeExpressPhotos_bd4d45be4ffa49d2b6fa9367bef0b334_CopyEdited" src="https://github.com/user-attachments/assets/7662e43e-4c97-4b93-9d10-834171af3535" />
 
-![Output7](output.png)
 
 **Question 8**
 ---
--- Paste Question 8 here
+Insert the following students into the Student_details table:
+RollNo      Name        Gender      Subject     MARKS
+----------  ----------  ----------  ----------  ----------
+202            Ella King         F           Chemistry   87
+203            James Bond   M          Literature    78
 
 ```sql
--- Paste your SQL code below for Question 8
+INSERT INTO Student_details(RollNo, Name, Gender, Subject, MARKS)
+VALUES
+(202, 'Ella King', 'F', 'Chemistry', 87),
+(203, 'James Bond', 'M', 'Literature', 78);
 ```
 
 **Output:**
+<img width="1891" height="357" alt="AdobeExpressPhotos_0ef94cf67cad45028916f308f4443fd4_CopyEdited" src="https://github.com/user-attachments/assets/b66379ca-7c6b-432b-b7e0-bf1992131ea7" />
 
-![Output8](output.png)
 
 **Question 9**
 ---
--- Paste Question 9 here
+Insert a new product with ProductID 101, Name Laptop, Category Electronics, Price 1500, and Stock 50 into the Products table.
 
 ```sql
--- Paste your SQL code below for Question 9
+INSERT INTO Products (ProductID, Name, Category, Price, Stock)
+VALUES(101, 'Laptop', 'Electronics', 1500, 50);
+
 ```
 
 **Output:**
-
-![Output9](output.png)
+<img width="1855" height="258" alt="AdobeExpressPhotos_ad09b89304614bffa4de4a0c3eb47c6b_CopyEdited" src="https://github.com/user-attachments/assets/c2802954-8963-4d30-ba87-2bc2c9de9cb2" />
 
 **Question 10**
 ---
--- Paste Question 10 here
+Create a table named Invoices with the following constraints:
+InvoiceID as INTEGER should be the primary key.
+InvoiceDate as DATE.
+Amount as REAL should be greater than 0.
+DueDate as DATE should be greater than the InvoiceDate.
+OrderID as INTEGER should be a foreign key referencing Orders(OrderID).
 
 ```sql
--- Paste your SQL code below for Question 10
+CREATE TABLE Invoices(
+InvoiceID INTEGER PRIMARY KEY,
+InvoiceDate DATE,
+Amount REAL CHECK(Amount > 0),
+DueDate DATE CHECK(DueDate > InvoiceDate),
+OrderID INTEGER,
+FOREIGN KEY (OrderID) REFERENCES Orders("OrderID")
+);
+
 ```
 
 **Output:**
+<img width="1860" height="258" alt="AdobeExpressPhotos_77edcd06e3564c759e4fa37255171799_CopyEdited" src="https://github.com/user-attachments/assets/efb6c205-07a4-4f44-8f6d-9702c8804791" />
 
-![Output10](output.png)
 
 
 ## RESULT
